@@ -112,4 +112,7 @@ cd snakenew
     score INT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-(Nếu không bật MySQL, game vẫn hoạt động bình thường với bảng xếp hạng phiên chơi hiện tại).3. Chạy ứng dụngMở dự án bằng IntelliJ IDEA, chờ Maven tải xong các thư viện trong pom.xml.Mở file src/main/java/com/gamehub/snakegame/Launcher.java và nhấn Run Launcher.main() (hoặc chạy lệnh ./mvnw javafx:run trên Terminal).🎮 Phím điều khiểnPhímChức năng↑ ↓ ← → hoặc W A S DĐiều khiển hướng di chuyển của rắnSpace / EnterBắt đầu chơi / Sang lượt tiếp theo / Ván mớiPTạm dừng / Tiếp tục trò chơi
+(Nếu không bật MySQL, game vẫn hoạt động bình thường với bảng xếp hạng phiên chơi hiện tại).3.
+ Chạy ứng dụng Mở dự án bằng IntelliJ IDEA, chờ Maven tải xong các thư viện trong pom.xml.Mở file src/main/java/com/gamehub/snakegame/Launcher.java và nhấn Run Launcher.main() (hoặc chạy lệnh ./mvnw javafx:run trên Terminal).
+🎮 Phím điều khiểnPhímChức năng↑ ↓ ← → hoặc W A S D
+Điều khiển hướng di chuyển của rắn Space / Enter Bắt đầu chơi / Sang lượt tiếp theo / Ván mới P Tạm dừng / Tiếp tục trò chơi
