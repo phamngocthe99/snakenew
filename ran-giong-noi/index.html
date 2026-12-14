@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rắn Giọng Nói L & N - Xuyên Tường</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <h1>🐍 RẮN CON</h1>
+
+  <div class="top-bar">
+    <div class="badge">Điểm: <span id="score">0</span></div>
+    <div class="badge">Cấp: <span id="level">1 / 6</span></div>
+    <div class="badge">Kỷ lục: <span id="highScore">0</span></div>
+    <select id="speedSelect">
+      <option value="340">Khởi đầu: Chậm</option>
+      <option value="250" selected>Khởi đầu: Vừa</option>
+      <option value="190">Khởi đầu: Nhanh</option>
+    </select>
+  </div>
+  
+  <div class="mic-panel">
+    <div class="mic-row">
+      <span id="micStatus">Trạng thái: Chưa bật Micro</span>
+      <span>Nghe: <strong id="heardWord">---</strong></span>
+    </div>
+    <div class="vol-track"><div class="vol-fill" id="volFill"></div></div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <div class="overlay" id="overlay">
+      <h2 id="overlayTitle">Luyện phát âm cùng rắn con</h2>
+      <p>
+       
+      <button class="btn-primary" id="startBtn">▶ BẬT MICRO & CHƠI</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-turn btn-l" id="btnLeft">↺ Nói "L" (Trái)</button>
+    <button class="btn-turn btn-n" id="btnRight">↻ Nói "N" (Phải)</button>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

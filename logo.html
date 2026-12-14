@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Ưu Đãi Khai Trương - Thanh Huyền Healing Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-beige: #F7F1E8;
+            --card-cream: #FFFDF9;
+            --rose-gold: #B77E66;
+            --rose-gold-dark: #8C5843;
+            --rose-gold-light: #E8CFC1;
+            --text-dark: #4A3831;
+            --text-muted: #7A6359;
+            --accent-gold: #D49B6A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #E5DDD3;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-dark);
+        }
+
+        /* Thanh công cụ hỗ trợ in/xuất file */
+        .toolbar {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, var(--rose-gold), var(--rose-gold-dark));
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(140, 88, 67, 0.25);
+            transition: transform 0.2s;
+        }
+
+        .btn-print:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Khung Poster Chính (Tỷ lệ chuẩn 4:5 hoặc A4/A3) */
+        .poster {
+            width: 800px;
+            background: radial-gradient(circle at top center, #FCF8F2 0%, var(--bg-beige) 70%, #EFE4D4 100%);
+            border-radius: 20px;
+            padding: 36px 42px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(74, 56, 49, 0.15);
+            overflow: hidden;
+            border: 1px solid #E5D5C3;
+        }
+
+        /* Khung viền trang trí mảnh bên trong */
+        .poster-border {
+            border: 1.5px solid rgba(183, 126, 102, 0.45);
+            border-radius: 14px;
+            padding: 28px 32px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Họa tiết trang trí góc */
+        .decor-circle-1 {
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 155, 106, 0.15) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .decor-circle-2 {
+            position: absolute;
+            bottom: -100px;
+            left: -80px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(183, 126, 102, 0.15) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        /* Header & Logo */
+        .header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .logo-wrapper {
+            width: 240px;
+            height: 155px;
+            margin: 0 auto 10px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(140, 88, 67, 0.12);
+            border: 1px solid rgba(183, 126, 102, 0.25);
+            background: #fff;
+        }
+
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            /* Hòa trộn nhẹ nền trắng của ảnh vào tông be */
+            mix-blend-mode: multiply;
+        }
+
+        .subtitle-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, transparent, rgba(183, 126, 102, 0.15), transparent);
+            color: var(--rose-gold-dark);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 6px 24px;
+            margin-bottom: 6px;
+        }
+
+        .main-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 44px;
+            font-weight: 700;
+            color: var(--rose-gold-dark);
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .intro-text {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* Dải hình ảnh minh họa dịch vụ */
+        .visual-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 22px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 125px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #FFF;
+            box-shadow: 0 6px 15px rgba(74, 56, 49, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(62, 42, 34, 0.8), transparent);
+            color: #FFFDF9;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 14px 8px 6px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        /* Danh sách ưu đãi */
+        .promo-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 18px;
+        }
+
+        .promo-card {
+            background: var(--card-cream);
+            border: 1px solid var(--rose-gold-light);
+            border-radius: 12px;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(183, 126, 102, 0.06);
+        }
+
+        .promo-card.featured {
+            background: linear-gradient(135deg, #FFFDF9 0%, #F9ECE3 100%);
+            border: 1.5px solid var(--rose-gold);
+        }
+
+        .promo-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .promo-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(183, 126, 102, 0.14);
+            color: var(--rose-gold-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .promo-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .promo-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .promo-price {
+            background: linear-gradient(135deg, var(--rose-gold), var(--rose-gold-dark));
+            color: #FFF;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 8px rgba(140, 88, 67, 0.25);
+            white-space: nowrap;
+        }
+
+        /* Khối quà tặng VIP */
+        .vip-box {
+            background: linear-gradient(135deg, #8C5843 0%, #B77E66 100%);
+            color: #FFFDF9;
+            border-radius: 14px;
+            padding: 14px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(140, 88, 67, 0.25);
+            position: relative;
+        }
+
+        .vip-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .vip-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .vip-desc span {
+            color: #FFE4B5;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* Lời mời & Thời gian áp dụng */
+        .invitation-box {
+            text-align: center;
+            padding: 12px 16px;
+            background: rgba(255, 253, 249, 0.7);
+            border-radius: 12px;
+            border: 1px dashed var(--rose-gold);
+            margin-bottom: 20px;
+        }
+
+        .invitation-text {
+            font-style: italic;
+            font-size: 13.5px;
+            color: var(--text-dark);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .date-pill {
+            display: inline-block;
+            background: #F3E3D3;
+            color: var(--rose-gold-dark);
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1px solid var(--rose-gold-light);
+        }
+
+        /* Footer Liên hệ */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(183, 126, 102, 0.3);
+            gap: 16px;
+        }
+
+        .address-info {
+            font-size: 13px;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .address-info strong {
+            color: var(--rose-gold-dark);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .hotline-box {
+            background: var(--card-cream);
+            border: 1.5px solid var(--rose-gold);
+            padding: 8px 18px;
+            border-radius: 12px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .hotline-label {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .hotline-number {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--rose-gold-dark);
+            letter-spacing: 1px;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .toolbar {
+                display: none;
+            }
+            .poster {
+                box-shadow: none;
+                border: none;
+                width: 100%;
+                max-width: 800px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+        <button class="btn-print" onclick="window.print()">🖨️ Xuất PDF / In Bảng Ưu Đãi</button>
+    </div>
+
+    <div class="poster">
+        <div class="decor-circle-1"></div>
+        <div class="decor-circle-2"></div>
+
+        <div class="poster-border">
+            <!-- PHẦN ĐẦU & LOGO -->
+            <div class="header">
+                <div class="logo-wrapper">
+                    <!-- Đảm bảo file ảnh logo nằm cùng thư mục với file HTML này -->
+                    <img src="logo.jpg" alt="Thanh Huyền Healing Spa Logo">
+                </div>
+                <div class="subtitle-badge">Grand Opening • Mừng Khai Trương</div>
+                <h1 class="main-title">Bảng Ưu Đãi Đặc Biệt</h1>
+                <p class="intro-text">Nhân dịp khai trương, <strong>THANH HUYỀN HEALING SPA</strong> trân trọng gửi đến quý khách hàng</p>
+            </div>
+
+            <!-- HÌNH ẢNH MINH HỌA DỊCH VỤ -->
+            <div class="visual-gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=500&q=80" alt="Massage Body Đá Nóng">
+                    <div class="gallery-caption">Massage Body & Đá Nóng</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=500&q=80" alt="Gội Đầu Dưỡng Sinh">
+                    <div class="gallery-caption">Gội Đầu & Trị Liệu Vai Gáy</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80" alt="Chăm Sóc Da Peel Căng Bóng">
+                    <div class="gallery-caption">Chăm Sóc Da & Peel Căng Bóng</div>
+                </div>
+            </div>
+
+            <!-- DANH SÁCH GÓI ƯU ĐÃI -->
+            <div class="promo-list">
+                <div class="promo-card">
+                    <div class="promo-info">
+                        <div class="promo-icon">🌺</div>
+                        <div>
+                            <div class="promo-name">Gội đầu massage vai gáy đá nóng</div>
+                            <div class="promo-sub">Thư giãn sâu, đả thông kinh lạc vùng cổ vai gáy</div>
+                        </div>
+                    </div>
+                    <div class="promo-price">49K</div>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-info">
+                        <div class="promo-icon">🌺</div>
+                        <div>
+                            <div class="promo-name">Combo: Massage Body + Gội đầu</div>
+                            <div class="promo-sub">Phục hồi năng lượng toàn thân kết hợp gội thư giãn</div>
+                        </div>
+                    </div>
+                    <div class="promo-price">249K</div>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-info">
+                        <div class="promo-icon">🌺</div>
+                        <div>
+                            <div class="promo-name">Combo: Vai gáy chuyên sâu + Gội đầu</div>
+                            <div class="promo-sub">Trị liệu chuyên biệt giảm đau mỏi cổ vai gáy</div>
+                        </div>
+                    </div>
+                    <div class="promo-price">249K</div>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-info">
+                        <div class="promo-icon">🌺</div>
+                        <div>
+                            <div class="promo-name">Combo: Chăm sóc da cơ bản + Gội đầu</div>
+                            <div class="promo-sub">Làm sạch sâu, cấp ẩm làn da & gội đầu dưỡng sinh</div>
+                        </div>
+                    </div>
+                    <div class="promo-price">249K</div>
+                </div>
+
+                <div class="promo-card featured">
+                    <div class="promo-info">
+                        <div class="promo-icon">🌷</div>
+                        <div>
+                            <div class="promo-name">PEEL CĂNG BÓNG TRẮNG SÁNG (Không bong)</div>
+                            <div class="promo-sub">Giá trải nghiệm đặc biệt – Tái tạo làn da mịn mướt tức thì</div>
+                        </div>
+                    </div>
+                    <div class="promo-price">349K</div>
+                </div>
+            </div>
+
+            <!-- QUÀ TẶNG THẺ VIP -->
+            <div class="vip-box">
+                <div class="vip-title">🎁 Đặc Quyền Tri Ân Khai Trương</div>
+                <div class="vip-desc">Tặng các phần quà trị giá từ <span>1 Triệu – 10 Triệu</span> cho các thẻ VIP</div>
+            </div>
+
+            <!-- LỜI MỜI & THỜI GIAN -->
+            <div class="invitation-box">
+                <p class="invitation-text">
+                    “Kính mong toàn thể quý khách hàng và bạn bè bớt chút thời gian đến tham dự,<br>
+                    chung vui cùng <strong>Thanh Huyền Healing Spa</strong> và nhận những phần quà hấp dẫn!”
+                </p>
+                <div class="date-pill">⏰ Áp dụng từ ngày 01/12/2026 đến hết ngày 31/12/2026</div>
+            </div>
+
+            <!-- THÔNG TIN LIÊN HỆ -->
+            <div class="footer">
+                <div class="address-info">
+                    <strong>📍 Địa chỉ Spa:</strong><br>
+                    M11-L02 Khu A, Khu đô thị Dương Nội, Phường Dương Nội, TP. Hà Nội
+                </div>
+                <div class="hotline-box">
+                    <div class="hotline-label">Hotline Đặt Lịch</div>
+                    <div class="hotline-number">0366 802 868</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
